@@ -25,6 +25,7 @@ import type {
   SocialSnapshot,
   Tool,
 } from '@/lib/schemas';
+import { OPERATOR_FULL, OPERATOR_OWNER } from '@/lib/operator';
 
 // Monochrome palette — the UI is strict black & white; "color" fields carry
 // grayscale steps used only for subtle hierarchy.
@@ -1008,7 +1009,7 @@ const socialAccounts: SocialAccount[] = [
   { platform: 'tiktok', handle: '@founderos.ai', url: 'https://tiktok.com/@founderos.ai', order: 2 },
   { platform: 'twitter', handle: '@Founderosai', url: 'https://x.com/Founderosai', order: 3 },
   { platform: 'youtube', handle: '@founderosai', url: 'https://youtube.com/@founderosai', order: 4 },
-  { platform: 'linkedin', handle: 'Alex Rivera', url: null, order: 5 },
+  { platform: 'linkedin', handle: OPERATOR_FULL, url: null, order: 5 },
 ];
 
 // Demo follower counts. LinkedIn has no baseline in this demo, so it gets
@@ -1413,7 +1414,7 @@ const workflows: Workflow[] = [
         id: 'wf-mer-3',
         title: 'Book demos',
         ownerKind: 'human',
-        owner: 'Alex · Founder',
+        owner: OPERATOR_OWNER,
         hoursPerWeek: 4,
         tools: ['calendar', 'attio'],
         edgeLabel: 'demo',
@@ -1424,7 +1425,7 @@ const workflows: Workflow[] = [
         id: 'wf-mer-4',
         title: 'Sales call',
         ownerKind: 'human',
-        owner: 'Alex · Founder',
+        owner: OPERATOR_OWNER,
         hoursPerWeek: 10,
         tools: ['webinarjam', 'attio'],
         edgeLabel: 'proposal',
@@ -1435,7 +1436,7 @@ const workflows: Workflow[] = [
         id: 'wf-mer-5',
         title: 'Proposal & follow-up',
         ownerKind: 'human',
-        owner: 'Alex · Founder',
+        owner: OPERATOR_OWNER,
         hoursPerWeek: 5,
         tools: ['proposal-gen', 'gmail'],
         edgeLabel: 'won',
@@ -1488,7 +1489,7 @@ const workflows: Workflow[] = [
         id: 'wf-lc-3',
         title: 'Strategy call',
         ownerKind: 'human',
-        owner: 'Alex · Founder',
+        owner: OPERATOR_OWNER,
         hoursPerWeek: 8,
         tools: ['ghl', 'calendar'],
         edgeLabel: 'closed',

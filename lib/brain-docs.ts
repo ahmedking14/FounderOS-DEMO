@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Agent, Department, Person, SopTask, Tool } from '@/lib/schemas';
+import { OPERATOR_FIRST } from '@/lib/operator';
 
 /**
  * Generates the brain-store markdown for everything the org consists of:
@@ -104,7 +105,7 @@ export function buildBrainDocs(input: DocsInput): BrainDoc[] {
         ? `${(owner as Agent | undefined)?.instance ?? 'builtin'} · ${(owner as Agent | undefined)?.model ?? 'unknown'}`
         : 'human · judgment call';
     const lead = humanLeadByDept.get(t.departmentId);
-    const escalateTo = t.assigneeKind === 'person' ? 'Alex' : lead ? `${lead.name} (${link(lead.id)})` : 'Alex';
+    const escalateTo = t.assigneeKind === 'person' ? OPERATOR_FIRST : lead ? `${lead.name} (${link(lead.id)})` : OPERATOR_FIRST;
     const firstStep = t.steps[0] ?? '';
     const lastStep = t.steps[t.steps.length - 1] ?? '';
     docs.push({

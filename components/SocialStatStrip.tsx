@@ -5,6 +5,7 @@ import { ArrowUpRight, MessageSquare, TrendingDown, TrendingUp, X } from 'lucide
 import type { SocialGrowth } from '@/lib/schemas';
 import type { DmThread } from '@/lib/social';
 import { InstagramDmInbox } from '@/components/InstagramDmInbox';
+import { OPERATOR_NEWSLETTER } from '@/lib/operator';
 
 type Range = 7 | 30 | 60 | 'all';
 const RANGES: Range[] = [7, 30, 60, 'all'];
@@ -211,7 +212,7 @@ function StatPopout({
                 {shown.length === 0 && <div className="font-mono text-[11px] text-os-dim">select a series to plot</div>}
               </div>
               <p className="mt-4 font-mono text-[10px] text-os-dim">
-                {RANGE_LABEL[String(range)]} window · {metric === 'dms' ? 'DM totals are seeded dummy until a source is wired' : 'email tracks the real Beehiiv subscriber count (Alex’s Newsletter)'}
+                {RANGE_LABEL[String(range)]} window · {metric === 'dms' ? 'DM totals are seeded dummy until a source is wired' : `email tracks the real Beehiiv subscriber count (${OPERATOR_NEWSLETTER})`}
               </p>
             </>
           )}
