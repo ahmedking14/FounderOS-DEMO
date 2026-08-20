@@ -64,10 +64,11 @@ const tasks: SopTask[] = [
 const build = () => buildKnowledgeGraph(agents, departments, people, tasks);
 
 describe('buildKnowledgeGraph — dept → task → worker → tools chain', () => {
-  test('a single Alex center node on ring 0, linked to every team (pillar edges)', () => {
+  test('a single operator center node on ring 0, linked to every team (pillar edges)', () => {
     const { nodes, edges } = build();
     const self = nodes.filter((n) => n.kind === 'self');
     expect(self).toHaveLength(1);
+    expect(self[0].label).toBe('Ahmed');
     expect(self[0].ring).toBe(0);
     const pillars = edges.filter((e) => e.kind === 'pillar');
     expect(pillars).toContainEqual({ source: 'self', target: 'team:dept-tech', kind: 'pillar' });
